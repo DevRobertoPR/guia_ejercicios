@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python — Cuaderno de Práctica</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1117;
+        --bg2: #181c27;
+        --bg3: #1e2334;
+        --surface: #232940;
+        --border: #2e3655;
+        --accent: #5b8cff;
+        --accent2: #38e8c6;
+        --accent3: #ffb347;
+        --accent4: #ff6b8a;
+        --text: #e8ecff;
+        --muted: #7a83aa;
+        --code-bg: #141824;
+        --code-text: #c8d3ff;
+        --green: #4cdc8c;
+        --green-bg: #112b1e;
+        --orange: #ffb347;
+        --orange-bg: #2a1e08;
+        --blue-tip: #2a3560;
+        --r: 12px;
+        --r2: 8px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.7;
+      }
+
+      /* ── SCROLLBAR ── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background: linear-gradient(
+          135deg,
+          #0f1117 0%,
+          #1a1f35 50%,
+          #0f1117 100%
+        );
+        border-bottom: 1px solid var(--border);
+        padding: 60px 24px 50px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% -10%,
+          rgba(91, 140, 255, 0.18) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .header-badge {
+        display: inline-block;
+        background: rgba(91, 140, 255, 0.15);
+        border: 1px solid rgba(91, 140, 255, 0.35);
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 5px 16px;
+        border-radius: 99px;
+        margin-bottom: 18px;
+      }
+      header h1 {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        background: linear-gradient(
+          120deg,
+          #fff 20%,
+          var(--accent) 60%,
+          var(--accent2) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+      }
+      header p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 520px;
+        margin: 0 auto 28px;
+      }
+      .header-chips {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chip {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 5px 14px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      /* ── LAYOUT ── */
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px 80px;
+      }
+
+      /* ── NAV TABS ── */
+      .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(15, 17, 23, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 20px;
+      }
+      .tab-btn {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        padding: 8px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+        background: var(--bg3);
+      }
+      .tab-btn.active {
+        color: var(--accent);
+        background: rgba(91, 140, 255, 0.12);
+      }
+
+      /* ── SECTION TITLES ── */
+      .section-label {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 52px 0 6px;
+      }
+      .section-title {
+        font-size: 1.9rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      .section-subtitle {
+        color: var(--muted);
+        margin-bottom: 32px;
+        font-size: 0.97rem;
+      }
+
+      /* ── TOPIC CARDS ── */
+      .topic-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        margin-bottom: 18px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .topic-card:hover {
+        border-color: rgba(91, 140, 255, 0.4);
+      }
+
+      .topic-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 22px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .topic-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .topic-header h3 {
+        flex: 1;
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .topic-header .chevron {
+        color: var(--muted);
+        font-size: 1.1rem;
+        transition: transform 0.25s;
+      }
+      .topic-card.open .chevron {
+        transform: rotate(180deg);
+      }
+
+      .topic-body {
+        display: none;
+        padding: 0 22px 22px;
+        border-top: 1px solid var(--border);
+      }
+      .topic-card.open .topic-body {
+        display: block;
+      }
+
+      .topic-body p,
+      .topic-body li {
+        color: #b8bfd8;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+      .topic-body ul {
+        padding-left: 20px;
+      }
+      .topic-body ul li {
+        margin-bottom: 6px;
+      }
+
+      /* ── CODE BLOCKS ── */
+      .code-block {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--r2);
+        margin: 14px 0;
+        overflow: hidden;
+      }
+      .code-header {
+        background: var(--bg3);
+        border-bottom: 1px solid var(--border);
+        padding: 7px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .code-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .code-dot.red {
+        background: #ff5f57;
+      }
+      .code-dot.yellow {
+        background: #ffbd2e;
+      }
+      .code-dot.green {
+        background: #28c940;
+      }
+      .code-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      pre {
+        padding: 16px 18px;
+        overflow-x: auto;
+        font-family: "Space Mono", monospace;
+        font-size: 0.8rem;
+        line-height: 1.75;
+        color: var(--code-text);
+      }
+      /* syntax colors */
+      .kw {
+        color: #ff79c6;
+        font-weight: 700;
+      }
+      .fn {
+        color: #50fa7b;
+      }
+      .st {
+        color: #f1fa8c;
+      }
+      .cm {
+        color: #6272a4;
+        font-style: italic;
+      }
+      .nm {
+        color: #bd93f9;
+      }
+      .op {
+        color: #ff79c6;
+      }
+
+      /* ── TIPS / BOXES ── */
+      .tip {
+        border-radius: var(--r2);
+        padding: 14px 18px;
+        margin: 14px 0;
+        font-size: 0.9rem;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .tip .tip-icon {
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .tip.info {
+        background: var(--blue-tip);
+        border-left: 3px solid var(--accent);
+      }
+      .tip.warn {
+        background: var(--orange-bg);
+        border-left: 3px solid var(--orange);
+      }
+      .tip.good {
+        background: var(--green-bg);
+        border-left: 3px solid var(--green);
+      }
+
+      /* ── EXERCISES ── */
+      .exercises-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .ex-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .ex-card:hover {
+        border-color: rgba(91, 140, 255, 0.45);
+        transform: translateY(-2px);
+      }
+
+      .ex-header {
+        display: flex;
+        align-items: stretch;
+        cursor: pointer;
+      }
+      .ex-num {
+        width: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+        color: #fff;
+      }
+      .ex-meta {
+        flex: 1;
+        padding: 16px 18px;
+      }
+      .ex-meta h3 {
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .ex-concepts {
+        font-size: 0.78rem;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .concept-tag {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 2px 9px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .ex-chevron {
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        color: var(--muted);
+        font-size: 1.1rem;
+        transition: transform 0.25s;
+      }
+      .ex-card.open .ex-chevron {
+        transform: rotate(180deg);
+      }
+
+      .ex-body {
+        display: none;
+        padding: 20px 22px;
+        border-top: 1px solid var(--border);
+      }
+      .ex-card.open .ex-body {
+        display: block;
+      }
+
+      .ex-body p {
+        color: #b8bfd8;
+        font-size: 0.94rem;
+        margin-bottom: 10px;
+      }
+      .ex-body ul {
+        padding-left: 20px;
+        margin-bottom: 10px;
+      }
+      .ex-body li {
+        color: #b8bfd8;
+        font-size: 0.93rem;
+        margin-bottom: 5px;
+      }
+
+      .diff-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        padding: 2px 10px;
+        border-radius: 99px;
+        margin-left: 10px;
+        vertical-align: middle;
+      }
+
+      /* ── PROGRESS ── */
+      .progress-bar-wrap {
+        background: var(--bg3);
+        border-radius: 99px;
+        height: 6px;
+        margin: 24px 0 8px;
+        overflow: hidden;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        transition: width 0.5s ease;
+      }
+      .progress-label {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      /* ── DONE CHECKBOX ── */
+      .ex-done-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+      .done-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--muted);
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 7px 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .done-btn:hover {
+        border-color: var(--green);
+        color: var(--green);
+      }
+      .done-btn.done {
+        border-color: var(--green);
+        color: var(--green);
+        background: var(--green-bg);
+      }
+
+      /* ── FADE IN ── */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: fadeUp 0.45s ease forwards;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .fade-in:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .fade-in:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .fade-in:nth-child(3) {
+        animation-delay: 0.15s;
+      }
+      .fade-in:nth-child(4) {
+        animation-delay: 0.2s;
+      }
+      .fade-in:nth-child(5) {
+        animation-delay: 0.25s;
+      }
+      .fade-in:nth-child(6) {
+        animation-delay: 0.3s;
+      }
+      .fade-in:nth-child(7) {
+        animation-delay: 0.35s;
+      }
+      .fade-in:nth-child(8) {
+        animation-delay: 0.4s;
+      }
+
+      /* ── PANEL ── */
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        text-align: center;
+        padding: 32px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-badge">🐍 Python Básico</div>
+      <h1>Cuaderno de Práctica</h1>
+      <p>
+        Repaso rápido de los fundamentos + 12 ejercicios de dificultad
+        progresiva
+      </p>
+      <div class="header-chips">
+        <span class="chip">📖 Repaso</span>
+        <span class="chip">⚡ 12 Ejercicios</span>
+        <span class="chip">📈 Dificultad progresiva</span>
+        <span class="chip">🎯 Preparación para examen</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('repaso', this)">
+        📖 Repaso
+      </button>
+      <button class="tab-btn" onclick="switchTab('ejercicios', this)">
+        💪 Ejercicios
+      </button>
+    </nav>
+
+    <div class="container">
+      <!-- ══════════════ PANEL REPASO ══════════════ -->
+      <div id="panel-repaso" class="panel active">
+        <p class="section-label">Parte 1</p>
+        <h2 class="section-title">Repaso de Python Básico</h2>
+        <p class="section-subtitle">
+          Haz clic en cada tema para ver la explicación y los ejemplos. Léelos
+          con calma antes de pasar a los ejercicios.
+        </p>
+
+        <!-- 1. print() -->
+        <div class="topic-card fade-in" id="t1">
+          <div class="topic-header" onclick="toggleTopic('t1')">
+            <div
+              class="topic-icon"
+              style="background: rgba(91, 140, 255, 0.15)"
+            >
+              🖨️
+            </div>
+            <h3>1. print() — Mostrar información en pantalla</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              <code>print()</code> es la función que usamos para mostrar texto o
+              valores en la pantalla. Es lo primero que aprendes en Python y lo
+              vas a usar en todos los programas.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">ejemplo.py</span>
+              </div>
+              <pre><span class="cm"># Mostrar un texto fijo</span>
+<span class="fn">print</span>(<span class="st">"Hola, mundo"</span>)
+
+<span class="cm"># Mostrar varias cosas juntas con comas</span>
+nombre <span class="op">=</span> <span class="st">"Ana"</span>
+edad <span class="op">=</span> <span class="nm">20</span>
+<span class="fn">print</span>(<span class="st">"Nombre:"</span>, nombre, <span class="st">"Edad:"</span>, edad)
+
+<span class="cm"># Usar f-string (forma más moderna y clara)</span>
+<span class="fn">print</span>(<span class="st">f"Me llamo {nombre} y tengo {edad} años"</span>)
+
+<span class="cm"># Mostrar el resultado de una operación</span>
+<span class="fn">print</span>(<span class="st">f"El doble de tu edad es {edad * 2}"</span>)</pre>
+            </div>
+            <div class="tip good">
+              <span class="tip-icon">✅</span
+              ><span
+                >Las <strong>f-strings</strong> son la forma más práctica de
+                combinar texto con variables. Escribe una <code>f</code> antes
+                de las comillas y pon las variables entre llaves
+                <code>{}</code>.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. input() -->
+        <div class="topic-card fade-in" id="t2">
+          <div class="topic-header" onclick="toggleTopic('t2')">
+            <div
+              class="topic-icon"
+              style="background: rgba(56, 232, 198, 0.12)"
+            >
+              ⌨️
+            </div>
+            <h3>2. input() — Capturar lo que escribe el usuario</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              <code>input()</code> pausa el programa y espera a que el usuario
+              escriba algo. Lo que escriba se guarda como texto (string).
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">ejemplo.py</span>
+              </div>
+              <pre><span class="cm"># input() siempre devuelve texto (str)</span>
+nombre <span class="op">=</span> <span class="fn">input</span>(<span class="st">"¿Cómo te llamas? "</span>)
+<span class="fn">print</span>(<span class="st">f"Hola, {nombre}!"</span>)
+
+<span class="cm"># Si quieres un número, debes convertirlo</span>
+edad <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"¿Cuántos años tienes? "</span>))   <span class="cm"># entero</span>
+precio <span class="op">=</span> <span class="fn">float</span>(<span class="fn">input</span>(<span class="st">"¿Cuál es el precio? "</span>))  <span class="cm"># decimal</span>
+
+<span class="fn">print</span>(<span class="st">f"En 5 años tendrás {edad + 5} años"</span>)</pre>
+            </div>
+            <div class="tip warn">
+              <span class="tip-icon">⚠️</span
+              ><span
+                ><strong>Importante:</strong> <code>input()</code> SIEMPRE
+                devuelve texto. Si intentas hacer operaciones matemáticas sin
+                convertir, el programa fallará. Usa <code>int()</code> para
+                enteros o <code>float()</code> para decimales.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Variables y tipos -->
+        <div class="topic-card fade-in" id="t3">
+          <div class="topic-header" onclick="toggleTopic('t3')">
+            <div
+              class="topic-icon"
+              style="background: rgba(255, 179, 71, 0.12)"
+            >
+              📦
+            </div>
+            <h3>3. Variables y tipos de datos</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              Una variable es como una caja con nombre donde guardas un valor.
+              Python detecta automáticamente qué tipo de dato es.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">tipos.py</span>
+              </div>
+              <pre><span class="cm"># str  → texto (siempre entre comillas)</span>
+nombre <span class="op">=</span> <span class="st">"Carlos"</span>
+
+<span class="cm"># int  → número entero (sin decimales)</span>
+edad <span class="op">=</span> <span class="nm">21</span>
+
+<span class="cm"># float → número decimal</span>
+promedio <span class="op">=</span> <span class="nm">8.75</span>
+
+<span class="cm"># bool → solo puede ser True o False</span>
+aprobado <span class="op">=</span> <span class="kw">True</span>
+
+<span class="cm"># Ver el tipo de una variable</span>
+<span class="fn">print</span>(<span class="fn">type</span>(nombre))    <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(edad))      <span class="cm"># &lt;class 'int'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(promedio))  <span class="cm"># &lt;class 'float'&gt;</span>
+
+<span class="cm"># Convertir entre tipos</span>
+texto_num <span class="op">=</span> <span class="st">"50"</span>
+numero <span class="op">=</span> <span class="fn">int</span>(texto_num)   <span class="cm"># "50" → 50</span>
+decimal <span class="op">=</span> <span class="fn">float</span>(numero)  <span class="cm"># 50 → 50.0</span></pre>
+            </div>
+            <div class="tip info">
+              <span class="tip-icon">💡</span
+              ><span
+                >Los nombres de variables no pueden tener espacios, no deben
+                empezar con número y evita las tildes. Ejemplos correctos:
+                <code>nombre_alumno</code>, <code>total1</code>,
+                <code>esActivo</code>.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Operadores -->
+        <div class="topic-card fade-in" id="t4">
+          <div class="topic-header" onclick="toggleTopic('t4')">
+            <div
+              class="topic-icon"
+              style="background: rgba(255, 107, 138, 0.12)"
+            >
+              ➕
+            </div>
+            <h3>4. Operadores</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              Los operadores te permiten hacer operaciones con variables y
+              valores.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">operadores.py</span>
+              </div>
+              <pre><span class="cm"># ── Operadores ARITMÉTICOS ──</span>
+a, b <span class="op">=</span> <span class="nm">10</span>, <span class="nm">3</span>
+
+<span class="fn">print</span>(a <span class="op">+</span> b)   <span class="cm"># Suma        → 13</span>
+<span class="fn">print</span>(a <span class="op">-</span> b)   <span class="cm"># Resta       → 7</span>
+<span class="fn">print</span>(a <span class="op">*</span> b)   <span class="cm"># Multiplicar → 30</span>
+<span class="fn">print</span>(a <span class="op">/</span> b)   <span class="cm"># División    → 3.333...</span>
+<span class="fn">print</span>(a <span class="op">//</span> b)  <span class="cm"># División entera → 3</span>
+<span class="fn">print</span>(a <span class="op">%</span> b)   <span class="cm"># Módulo (residuo) → 1</span>
+<span class="fn">print</span>(a <span class="op">**</span> b)  <span class="cm"># Potencia    → 1000</span>
+
+<span class="cm"># ── Operadores de COMPARACIÓN (devuelven True/False) ──</span>
+<span class="fn">print</span>(a <span class="op">==</span> b)  <span class="cm"># ¿Son iguales?        → False</span>
+<span class="fn">print</span>(a <span class="op">!=</span> b)  <span class="cm"># ¿Son diferentes?     → True</span>
+<span class="fn">print</span>(a <span class="op">&gt;</span> b)   <span class="cm"># ¿a es mayor que b?   → True</span>
+<span class="fn">print</span>(a <span class="op">&lt;</span> b)   <span class="cm"># ¿a es menor que b?   → False</span>
+<span class="fn">print</span>(a <span class="op">&gt;=</span> b)  <span class="cm"># ¿mayor o igual?      → True</span>
+<span class="fn">print</span>(a <span class="op">&lt;=</span> b)  <span class="cm"># ¿menor o igual?      → False</span>
+
+<span class="cm"># ── Operadores LÓGICOS ──</span>
+x <span class="op">=</span> <span class="nm">5</span>
+<span class="fn">print</span>(x <span class="op">&gt;</span> <span class="nm">0</span> <span class="kw">and</span> x <span class="op">&lt;</span> <span class="nm">10</span>)  <span class="cm"># and: ambas deben ser True  → True</span>
+<span class="fn">print</span>(x <span class="op">&gt;</span> <span class="nm">10</span> <span class="kw">or</span> x <span class="op">&lt;</span> <span class="nm">3</span>)   <span class="cm"># or: al menos una True      → False</span>
+<span class="fn">print</span>(<span class="kw">not</span> (x <span class="op">&gt;</span> <span class="nm">0</span>))       <span class="cm"># not: invierte el resultado → False</span>
+
+<span class="cm"># Atajo para acumular</span>
+total <span class="op">=</span> <span class="nm">0</span>
+total <span class="op">+=</span> <span class="nm">5</span>   <span class="cm"># equivale a: total = total + 5</span>
+total <span class="op">*=</span> <span class="nm">2</span>   <span class="cm"># equivale a: total = total * 2</span></pre>
+            </div>
+            <div class="tip info">
+              <span class="tip-icon">💡</span
+              ><span
+                ><code>%</code> (módulo) es muy útil: te dice si un número es
+                divisible. Si <code>num % 2 == 0</code> el número es par; si
+                <code>num % 2 != 0</code> es impar.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Condicionales -->
+        <div class="topic-card fade-in" id="t5">
+          <div class="topic-header" onclick="toggleTopic('t5')">
+            <div
+              class="topic-icon"
+              style="background: rgba(76, 220, 140, 0.12)"
+            >
+              🔀
+            </div>
+            <h3>5. Condicionales — if / elif / else</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              Las condicionales le dicen al programa
+              <em>qué hacer dependiendo de una condición</em>. Si la condición
+              es verdadera, ejecuta ese bloque; si no, prueba el siguiente.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">condicionales.py</span>
+              </div>
+              <pre><span class="cm"># Ejemplo básico</span>
+nota <span class="op">=</span> <span class="fn">float</span>(<span class="fn">input</span>(<span class="st">"Calificación: "</span>))
+
+<span class="kw">if</span> nota <span class="op">&gt;=</span> <span class="nm">90</span>:
+    <span class="fn">print</span>(<span class="st">"Excelente 🏆"</span>)
+<span class="kw">elif</span> nota <span class="op">&gt;=</span> <span class="nm">70</span>:
+    <span class="fn">print</span>(<span class="st">"Aprobado ✅"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">"Reprobado ❌"</span>)
+
+<span class="cm"># ── Reglas importantes ──
+# • Los dos puntos (:) son obligatorios
+# • El código dentro del bloque DEBE tener sangría (4 espacios)
+# • elif = "si no, pero si..."  (pueden ser varios)
+# • else = "en cualquier otro caso"</span>
+
+<span class="cm"># Ejemplo con and/or</span>
+edad <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Edad: "</span>))
+<span class="kw">if</span> edad <span class="op">&gt;=</span> <span class="nm">18</span> <span class="kw">and</span> edad <span class="op">&lt;</span> <span class="nm">65</span>:
+    <span class="fn">print</span>(<span class="st">"Mayor de edad, no jubilado"</span>)</pre>
+            </div>
+            <div class="tip warn">
+              <span class="tip-icon">⚠️</span
+              ><span
+                >La <strong>sangría (indentación)</strong> es obligatoria en
+                Python — 4 espacios. Sin ella el programa da error. Todo el
+                código dentro de un <code>if</code> debe estar indentado.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Ciclo for -->
+        <div class="topic-card fade-in" id="t6">
+          <div class="topic-header" onclick="toggleTopic('t6')">
+            <div
+              class="topic-icon"
+              style="background: rgba(91, 140, 255, 0.15)"
+            >
+              🔁
+            </div>
+            <h3>6. Ciclo for — Repetir un número fijo de veces</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              Usa <code>for</code> cuando sabes exactamente cuántas veces
+              quieres repetir algo. La función <code>range()</code> genera los
+              números.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">ciclo_for.py</span>
+              </div>
+              <pre><span class="cm"># range(fin)          → de 0 a fin-1</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>):
+    <span class="fn">print</span>(i)              <span class="cm"># 0, 1, 2, 3, 4</span>
+
+<span class="cm"># range(inicio, fin)  → de inicio a fin-1</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">6</span>):
+    <span class="fn">print</span>(i)              <span class="cm"># 1, 2, 3, 4, 5</span>
+
+<span class="cm"># range(inicio, fin, paso)</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">0</span>, <span class="nm">11</span>, <span class="nm">2</span>):
+    <span class="fn">print</span>(i)              <span class="cm"># 0, 2, 4, 6, 8, 10</span>
+
+<span class="cm"># Acumulador dentro de un for</span>
+suma <span class="op">=</span> <span class="nm">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">6</span>):
+    suma <span class="op">+=</span> i
+<span class="fn">print</span>(<span class="st">f"Suma: {suma}"</span>)    <span class="cm"># 15</span>
+
+<span class="cm"># Ciclos anidados (un for dentro de otro)</span>
+<span class="kw">for</span> tabla <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">4</span>):
+    <span class="kw">for</span> num <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">11</span>):
+        <span class="fn">print</span>(<span class="st">f"{tabla} x {num} = {tabla * num}"</span>)</pre>
+            </div>
+            <div class="tip info">
+              <span class="tip-icon">💡</span
+              ><span
+                ><code>range(inicio, fin)</code> — el
+                <strong>fin es exclusivo</strong>. Para ir del 1 al 10 escribe
+                <code>range(1, 11)</code>.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Ciclo while -->
+        <div class="topic-card fade-in" id="t7">
+          <div class="topic-header" onclick="toggleTopic('t7')">
+            <div
+              class="topic-icon"
+              style="background: rgba(255, 107, 138, 0.12)"
+            >
+              🔄
+            </div>
+            <h3>7. Ciclo while — Repetir mientras se cumpla una condición</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              Usa <code>while</code> cuando
+              <em>no sabes de antemano</em> cuántas veces vas a repetir, o
+              cuando quieres repetir hasta que el usuario haga algo.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">ciclo_while.py</span>
+              </div>
+              <pre><span class="cm"># Básico: contar del 1 al 5</span>
+contador <span class="op">=</span> <span class="nm">1</span>
+<span class="kw">while</span> contador <span class="op">&lt;=</span> <span class="nm">5</span>:
+    <span class="fn">print</span>(contador)
+    contador <span class="op">+=</span> <span class="nm">1</span>      <span class="cm"># ¡No olvides actualizar el contador!</span>
+
+<span class="cm"># Menú que se repite hasta que el usuario elija salir</span>
+opcion <span class="op">=</span> <span class="nm">0</span>
+<span class="kw">while</span> opcion <span class="op">!=</span> <span class="nm">3</span>:
+    <span class="fn">print</span>(<span class="st">"1. Saludar"</span>)
+    <span class="fn">print</span>(<span class="st">"2. Despedir"</span>)
+    <span class="fn">print</span>(<span class="st">"3. Salir"</span>)
+    opcion <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Elige: "</span>))
+
+    <span class="kw">if</span> opcion <span class="op">==</span> <span class="nm">1</span>:
+        <span class="fn">print</span>(<span class="st">"¡Hola!"</span>)
+    <span class="kw">elif</span> opcion <span class="op">==</span> <span class="nm">2</span>:
+        <span class="fn">print</span>(<span class="st">"¡Adiós!"</span>)
+
+<span class="cm"># Pedir un número positivo (valida la entrada)</span>
+num <span class="op">=</span> <span class="nm">-1</span>
+<span class="kw">while</span> num <span class="op">&lt;</span> <span class="nm">0</span>:
+    num <span class="op">=</span> <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Ingresa un número positivo: "</span>))</pre>
+            </div>
+            <div class="tip warn">
+              <span class="tip-icon">⚠️</span
+              ><span
+                >Si usas <code>while</code> y el contador nunca cambia, el
+                programa entra en un <strong>ciclo infinito</strong> y se
+                cuelga. Siempre asegúrate de que la condición en algún momento
+                sea <code>False</code>.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Funciones -->
+        <div class="topic-card fade-in" id="t8">
+          <div class="topic-header" onclick="toggleTopic('t8')">
+            <div
+              class="topic-icon"
+              style="background: rgba(56, 232, 198, 0.12)"
+            >
+              🔧
+            </div>
+            <h3>8. Funciones — def y return</h3>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="topic-body">
+            <p>
+              Una función es un bloque de código con nombre que puedes
+              reutilizar. Le puedes pasar datos (parámetros) y puede devolverte
+              un resultado (return).
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span
+                ><span class="code-dot yellow"></span
+                ><span class="code-dot green"></span
+                ><span class="code-label">funciones.py</span>
+              </div>
+              <pre><span class="cm"># 1. Definir la función (con def)</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="fn">print</span>(<span class="st">f"¡Hola, {nombre}!"</span>)
+
+<span class="cm"># 2. Llamar (usar) la función</span>
+<span class="fn">saludar</span>(<span class="st">"María"</span>)    <span class="cm"># ¡Hola, María!</span>
+<span class="fn">saludar</span>(<span class="st">"Luis"</span>)     <span class="cm"># ¡Hola, Luis!</span>
+
+<span class="cm"># Función que devuelve un valor (con return)</span>
+<span class="kw">def</span> <span class="fn">calcular_descuento</span>(precio, porcentaje):
+    descuento <span class="op">=</span> precio <span class="op">*</span> (porcentaje <span class="op">/</span> <span class="nm">100</span>)
+    <span class="kw">return</span> descuento
+
+resultado <span class="op">=</span> <span class="fn">calcular_descuento</span>(<span class="nm">500</span>, <span class="nm">10</span>)
+<span class="fn">print</span>(<span class="st">f"Descuento: ${resultado}"</span>)   <span class="cm"># $50.0</span>
+
+<span class="cm"># Función sin parámetros</span>
+<span class="kw">def</span> <span class="fn">mostrar_menu</span>():
+    <span class="fn">print</span>(<span class="st">"1. Opción A"</span>)
+    <span class="fn">print</span>(<span class="st">"2. Opción B"</span>)
+    <span class="fn">print</span>(<span class="st">"3. Salir"</span>)
+
+<span class="fn">mostrar_menu</span>()    <span class="cm"># la puedes llamar tantas veces quieras</span></pre>
+            </div>
+            <div class="tip good">
+              <span class="tip-icon">✅</span
+              ><span
+                ><strong>Flujo:</strong> Primero <em>defines</em> con
+                <code>def</code> (arriba del programa), luego
+                <em>llamas</em> con el nombre. <code>return</code> devuelve el
+                resultado — si no tiene <code>return</code>, la función hace
+                algo pero no regresa un valor.</span
+              >
+            </div>
+            <div class="tip info">
+              <span class="tip-icon">💡</span
+              ><span
+                >Los <strong>parámetros</strong> son los datos que le mandas a
+                la función. Los <strong>argumentos</strong> son los valores
+                concretos que pones al llamarla. Ejemplo:
+                <code>def sumar(a, b)</code> — <code>a</code> y
+                <code>b</code> son parámetros. Al llamar
+                <code>sumar(3, 5)</code> — 3 y 5 son argumentos.</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /panel-repaso -->
+
+      <!-- ══════════════ PANEL EJERCICIOS ══════════════ -->
+      <div id="panel-ejercicios" class="panel">
+        <p class="section-label">Parte 2</p>
+        <h2 class="section-title">12 Ejercicios de Práctica</h2>
+        <p class="section-subtitle">
+          Están ordenados de menor a mayor dificultad. Intenta resolverlos sin
+          ver la solución. ¡Marca los que vayas terminando!
+        </p>
+
+        <div class="progress-bar-wrap">
+          <div
+            class="progress-bar-fill"
+            id="progressBar"
+            style="width: 0%"
+          ></div>
+        </div>
+        <p class="progress-label" id="progressLabel">
+          0 / 12 ejercicios completados
+        </p>
+
+        <div class="exercises-grid" id="exercisesGrid"></div>
+      </div>
+    </div>
+    <!-- /container -->
+
+    <footer>
+      Python — Cuaderno de Práctica &nbsp;•&nbsp; Programación Básica /
+      Estructurada
+    </footer>
+
+    <script>
+      // ── TOPIC TOGGLE ──────────────────────────────────────────────
+      function toggleTopic(id) {
+        const card = document.getElementById(id);
+        card.classList.toggle("open");
+      }
+
+      // ── TAB SWITCH ────────────────────────────────────────────────
+      function switchTab(tab, btn) {
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + tab).classList.add("active");
+      }
+
+      // ── EXERCISES DATA ────────────────────────────────────────────
+      const exercises = [
+        {
+          num: 1,
+          title: "Calculadora de Descuento",
+          diff: "fácil",
+          color: "#4cdc8c",
+          concepts: ["variables", "operaciones", "condicionales", "funciones"],
+          body: `
+      <p>Crea una función que reciba el precio de un producto.</p>
+      <p>Si el precio es mayor a <strong>$1,000</strong>, aplica un descuento del <strong>15%</strong>. Muestra:</p>
+      <ul>
+        <li>Precio original</li>
+        <li>Descuento aplicado</li>
+        <li>Total a pagar</li>
+      </ul>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>Ingrese el precio: 1500
+
+Precio original: $1500
+Descuento: $225.0
+Total a pagar: $1275.0</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Pista: calcula el descuento como <code>precio * 0.15</code>, luego réstalo al precio.</span></div>
+    `,
+        },
+        {
+          num: 2,
+          title: "Conteo de Positivos y Negativos",
+          diff: "fácil",
+          color: "#4cdc8c",
+          concepts: ["ciclos", "contadores", "condicionales", "funciones"],
+          body: `
+      <p>Crea una función que solicite <strong>10 números</strong> al usuario. Usando un ciclo, determina cuántos son:</p>
+      <ul>
+        <li>Positivos</li>
+        <li>Negativos</li>
+        <li>Iguales a cero</li>
+      </ul>
+      <p>Al final muestra los resultados.</p>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>Positivos: 5
+Negativos: 3
+Ceros: 2</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Pista: inicializa 3 contadores en 0 antes del ciclo. Dentro del <code>for</code>, usa <code>if/elif/else</code> para incrementar el correcto.</span></div>
+    `,
+        },
+        {
+          num: 3,
+          title: "Promedio de Calificaciones",
+          diff: "fácil",
+          color: "#4cdc8c",
+          concepts: ["ciclos", "acumuladores", "condicionales", "funciones"],
+          body: `
+      <p>Crea una función que solicite la <strong>cantidad de materias</strong> de un alumno. Luego pide cada calificación. Al finalizar:</p>
+      <ul>
+        <li>Calcula el promedio</li>
+        <li>Muestra si aprobó (<strong>70 o más</strong>) o reprobó</li>
+      </ul>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>¿Cuántas materias?: 4
+Calificación 1: 90
+Calificación 2: 80
+Calificación 3: 60
+Calificación 4: 70
+
+Promedio: 75.0
+Estado: Aprobado</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Pista: usa una variable <code>suma = 0</code> antes del ciclo, y dentro del ciclo acumula: <code>suma += calificacion</code>. Al final: <code>promedio = suma / cantidad</code>.</span></div>
+    `,
+        },
+        {
+          num: 4,
+          title: "Tabla de Multiplicar Múltiple",
+          diff: "fácil",
+          color: "#4cdc8c",
+          concepts: ["ciclos anidados", "funciones"],
+          body: `
+      <p>Crea una función que solicite un número <strong>N</strong>. Mediante <strong>ciclos anidados</strong> muestra las tablas de multiplicar desde el 1 hasta N.</p>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada (N=3)</span></div><pre>--- Tabla del 1 ---
+1 x 1 = 1
+1 x 2 = 2
+...
+--- Tabla del 2 ---
+2 x 1 = 2
+...</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Pista: necesitas dos <code>for</code> anidados. El externo va del 1 a N (la tabla), el interno del 1 al 10 (el multiplicador).</span></div>
+    `,
+        },
+        {
+          num: 5,
+          title: "Número Mayor y Menor",
+          diff: "medio",
+          color: "#ffb347",
+          concepts: ["ciclos", "condicionales", "máximos/mínimos", "funciones"],
+          body: `
+      <p>Crea una función que solicite <strong>10 números</strong>. Usando ciclos y condiciones, determina el número mayor y el número menor. Muestra ambos al finalizar.</p>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>Mayor: 98
+Menor: 4</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Pista: antes del ciclo, guarda el primer número como máximo y mínimo inicial. Dentro del ciclo, compara cada número con el guardado y actualiza si hace falta.</span></div>
+    `,
+        },
+        {
+          num: 6,
+          title: "Cajero Automático",
+          diff: "medio",
+          color: "#ffb347",
+          concepts: ["funciones", "ciclos", "condicionales", "acumuladores"],
+          body: `
+      <p>Crea una función con un saldo inicial de <strong>$5,000</strong>. Muestra el siguiente menú y repítelo hasta que el usuario elija Salir:</p>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">menú</span></div><pre>1. Consultar saldo
+2. Depositar
+3. Retirar
+4. Salir</pre></div>
+      <ul>
+        <li>Muestra el saldo actualizado al consultar</li>
+        <li>Al depositar, suma al saldo</li>
+        <li>Al retirar, verifica que haya saldo suficiente — si no, muestra un error</li>
+      </ul>
+      <div class="tip warn"><span class="tip-icon">⚠️</span><span>No permitas retiros mayores al saldo disponible. Valida siempre antes de restar.</span></div>
+    `,
+        },
+        {
+          num: 7,
+          title: "Estadísticas de Edades",
+          diff: "medio",
+          color: "#ffb347",
+          concepts: ["ciclos", "contadores", "acumuladores", "máximos/mínimos"],
+          body: `
+      <p>Solicita cuántas personas serán registradas. Por cada persona captura <strong>nombre</strong> y <strong>edad</strong>. Al finalizar muestra:</p>
+      <ul>
+        <li>Cantidad de menores de edad (&lt; 18)</li>
+        <li>Cantidad de mayores de edad (≥ 18)</li>
+        <li>Edad promedio</li>
+        <li>Edad más alta y más baja</li>
+      </ul>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>Mayores de edad: 8
+Menores de edad: 2
+Promedio de edad: 25.4
+Mayor edad: 50
+Menor edad: 15</pre></div>
+    `,
+        },
+        {
+          num: 8,
+          title: "Sistema de Ventas",
+          diff: "medio",
+          color: "#ffb347",
+          concepts: ["ciclos", "condicionales", "acumuladores", "contadores"],
+          body: `
+      <p>Solicita la cantidad de clientes. Por cada cliente captura nombre y total de compra. Aplica descuentos:</p>
+      <ul>
+        <li>Más de <strong>$2,000</strong> → 20% de descuento</li>
+        <li>Más de <strong>$1,000</strong> → 10% de descuento</li>
+        <li>Menos de $1,000 → Sin descuento</li>
+      </ul>
+      <p>Al finalizar muestra:</p>
+      <ul>
+        <li>Total vendido (suma con descuentos ya aplicados)</li>
+        <li>Cantidad de clientes que recibieron descuento</li>
+        <li>Promedio de compra (antes de descuento)</li>
+      </ul>
+    `,
+        },
+        {
+          num: 9,
+          title: "Números Primos en un Rango",
+          diff: "difícil",
+          color: "#ff6b8a",
+          concepts: ["ciclos anidados", "condicionales", "acumuladores"],
+          body: `
+      <p>Crea una función que reciba dos números (inicio y fin). Determina todos los <strong>números primos</strong> dentro del rango. Muestra:</p>
+      <ul>
+        <li>La lista de primos encontrados</li>
+        <li>La cantidad total</li>
+        <li>La suma de todos los primos</li>
+      </ul>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>Rango: 10 a 30
+
+Primos encontrados: 11, 13, 17, 19, 23, 29
+Cantidad: 6
+Suma: 112</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Un número es primo si solo es divisible entre 1 y él mismo. Usa un <code>for</code> interno de 2 hasta <code>num-1</code> y comprueba con <code>%</code>. Si ningún número lo divide exactamente, es primo.</span></div>
+    `,
+        },
+        {
+          num: 10,
+          title: "Menú de Utilidades Matemáticas",
+          diff: "difícil",
+          color: "#ff6b8a",
+          concepts: ["funciones", "menús", "ciclos", "condicionales"],
+          body: `
+      <p>Crea un programa con el siguiente menú. <strong>Cada opción debe llamar a una función diferente.</strong> El menú debe repetirse hasta que el usuario elija Salir.</p>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">menú</span></div><pre>1. Tabla de multiplicar (de un número)
+2. Factorial de un número
+3. Verificar si un número es primo
+4. Suma de números pares en un rango
+5. Salir</pre></div>
+      <div class="tip info"><span class="tip-icon">💡</span><span>Define una función por cada opción: <code>def tabla()</code>, <code>def factorial()</code>, etc. El menú principal solo llama a las funciones.</span></div>
+    `,
+        },
+        {
+          num: 11,
+          title: "Registro de Alumnos (tipo examen)",
+          diff: "difícil",
+          color: "#ff6b8a",
+          concepts: ["todo lo anterior", "máximos/mínimos", "promedios"],
+          body: `
+      <p>Solicita la cantidad de alumnos. Por cada alumno captura <strong>nombre</strong> y <strong>calificación</strong>. Al finalizar determina:</p>
+      <ul>
+        <li>Aprobados (calificación ≥ 70)</li>
+        <li>Reprobados</li>
+        <li>Promedio general del grupo</li>
+        <li>Mejor y peor calificación</li>
+        <li><strong>Nombre del alumno con la mejor calificación</strong></li>
+      </ul>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">salida esperada</span></div><pre>Aprobados: 7
+Reprobados: 3
+Promedio general: 81.5
+Mejor alumno: Juan
+Mejor calificación: 100
+Peor calificación: 45</pre></div>
+      <div class="tip warn"><span class="tip-icon">⚠️</span><span>Para guardar el nombre del mejor alumno, cada vez que actualices el máximo también guarda el nombre correspondiente en otra variable.</span></div>
+    `,
+        },
+        {
+          num: 12,
+          title: "Sistema para una Tienda — Proyecto Final",
+          diff: "integrador",
+          color: "#5b8cff",
+          concepts: ["todo integrado", "menús", "acumuladores", "estadísticas"],
+          body: `
+      <p>Desarrolla un sistema completo para una tienda con el siguiente menú:</p>
+      <div class="code-block"><div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-label">menú principal</span></div><pre>1. Registrar venta
+2. Ver estadísticas
+3. Salir</pre></div>
+      <p>Cada venta registra <strong>nombre del cliente</strong> y <strong>total de compra</strong>. El sistema mantiene durante toda la ejecución:</p>
+      <ul>
+        <li>Total acumulado de ventas</li>
+        <li>Cantidad de clientes atendidos</li>
+        <li>Compra más alta registrada</li>
+        <li>Compra más baja registrada</li>
+        <li>Promedio de compra</li>
+      </ul>
+      <p>La opción de estadísticas muestra toda la información acumulada hasta ese momento.</p>
+      <div class="tip good"><span class="tip-icon">✅</span><span>Este ejercicio integra <strong>todo lo visto</strong>: variables, operaciones, condicionales, ciclos, funciones, menús, acumuladores, contadores, máximos, mínimos y promedios.</span></div>
+    `,
+        },
+      ];
+
+      // ── RENDER EXERCISES ─────────────────────────────────────────
+      const done = JSON.parse(localStorage.getItem("pyDone") || "{}");
+
+      function renderExercises() {
+        const grid = document.getElementById("exercisesGrid");
+        grid.innerHTML = "";
+
+        exercises.forEach((ex, idx) => {
+          const card = document.createElement("div");
+          card.className = "ex-card fade-in";
+          card.id = `ex-${ex.num}`;
+
+          const diffLabel = {
+            fácil: "🟢 Fácil",
+            medio: "🟡 Medio",
+            difícil: "🔴 Difícil",
+            integrador: "⭐ Integrador",
+          }[ex.diff];
+          const isDone = !!done[ex.num];
+
+          card.innerHTML = `
+      <div class="ex-header" onclick="toggleEx(${ex.num})">
+        <div class="ex-num" style="background:${ex.color}22; border-right:3px solid ${ex.color}; color:${ex.color}">#${ex.num}</div>
+        <div class="ex-meta">
+          <h3>${ex.title} <span class="diff-badge" style="background:${ex.color}22;color:${ex.color}">${diffLabel}</span></h3>
+          <div class="ex-concepts">
+            ${ex.concepts.map((c) => `<span class="concept-tag">${c}</span>`).join("")}
+          </div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-body">
+        ${ex.body}
+        <div class="ex-done-row">
+          <button class="done-btn ${isDone ? "done" : ""}" onclick="toggleDone(event, ${ex.num})">
+            ${isDone ? "✅" : "⬜"} ${isDone ? "Completado" : "Marcar como hecho"}
+          </button>
+        </div>
+      </div>
+    `;
+          grid.appendChild(card);
+        });
+
+        updateProgress();
+      }
+
+      function toggleEx(num) {
+        const card = document.getElementById(`ex-${num}`);
+        card.classList.toggle("open");
+      }
+
+      function toggleDone(e, num) {
+        e.stopPropagation();
+        done[num] = !done[num];
+        localStorage.setItem("pyDone", JSON.stringify(done));
+        renderExercises();
+      }
+
+      function updateProgress() {
+        const count = Object.values(done).filter(Boolean).length;
+        const pct = (count / 12) * 100;
+        document.getElementById("progressBar").style.width = pct + "%";
+        document.getElementById("progressLabel").textContent =
+          `${count} / 12 ejercicios completados`;
+      }
+
+      renderExercises();
+    </script>
+  </body>
+</html>
